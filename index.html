@@ -694,11 +694,13 @@ function run() {
       const rowsDir = [], FArr = new Array(n).fill(0);
       for (let j = n - 1; j >= 0; j--) {
         const x = fl[j], whk = x.W * Math.pow(x.z, kk), cvx = whk / sumWhk, fx = cvx * V;
-        FArr[j] = fx; cumV += fx;
-        rowsDir.push(`<tr><td class="ctr"><b>Lantai ${x.i}</b></td><td class="num">${f(x.z)}</td><td class="num">${f(x.W)}</td><td class="num">${f(whk, 2)}</td><td class="num">${f(cvx, 4)}</td><td class="num"><b>${f(fx)}</b></td><td class="num">${f(cumV)}</td><td class="num">${f(fx / nPortal)}</td></tr>`);
+        FArr[j] = fx; cumV += fx;        rowsDir.push(`<tr><td class="ctr"><b>Lantai ${x.i}</b></td><td class="num">${f(x.z)}</td><td class="num">${f(x.W)}</td><td class="num">${f(whk, 2)}</td><td class="num">${f(cvx, 4)}</td><td class="num">${f(V)}</td><td class="num"><b>${f(fx)}</b></td><td class="num">${f(cumV)}</td><td class="num">${f(fx / nPortal)}</td></tr>`);
       }
-      a(`<div class="sc"><table class="tb"><thead><tr><th>Lantai</th><th>h<sub>x</sub> (m)</th><th>w<sub>x</sub> (kN)</th><th>w<sub>x</sub> &middot; h<sub>x</sub><sup>${f(kk, 3)}</sup></th><th>C<sub>vx</sub></th><th>F<sub>x</sub> (kN)</th><th>V<sub>x</sub> (kN)</th><th>F<sub>x</sub> / Portal (${nPortal} portal) (kN)</th></tr></thead>
-        <tbody>${rowsDir.join('')}<tr class="tot-row"><td class="ctr">&Sigma;</td><td></td><td class="num">${f(Wt)}</td><td class="num">${f(sumWhk, 2)}</td><td class="num">1,0000</td><td class="num"><span class="ans">${f(V)}</span></td><td></td><td class="num">${f(V / nPortal)}</td></tr></tbody></table></div>`);
+      a(`<div class="eq-block">
+        <div class="math-row">&bull; <b>V<sub>${D.toLowerCase()}</sub></b> = C<sub>s</sub> &times; W<sub>t</sub> = ${f(Cs, 4)} &times; ${f(Wt)} = <span class="ans">${f(V)} kN</span></div>
+      </div>`);
+      a(`<div class="sc"><table class="tb"><thead><tr><th>Lantai</th><th>h<sub>x</sub> (m)</th><th>w<sub>x</sub> (kN)</th><th>w<sub>x</sub> &middot; h<sub>x</sub><sup>${f(kk, 3)}</sup></th><th>C<sub>v${D.toLowerCase()}</sub></th><th>V<sub>${D.toLowerCase()}</sub> (kN)</th><th>F<sub>${D.toLowerCase()}</sub> (kN)</th><th>Geser ${D.toLowerCase()} (kN)</th><th>F<sub>${D.toLowerCase()}</sub> / Portal (${nPortal} portal) (kN)</th></tr></thead>
+        <tbody><tr style="background:#f8fafc;font-style:italic"><td class="ctr">Rumus</td><td class="ctr">tinggi dari dasar</td><td class="ctr">W<sub>DL</sub> + W<sub>SDL</sub> + ${f(lf, 2)} W<sub>LL</sub></td><td class="ctr">w<sub>x</sub> &times; h<sub>x</sub><sup>k</sup></td><td class="ctr">${frac(`w<sub>x</sub> &middot; h<sub>x</sub><sup>k</sup>`, `&Sigma; w<sub>i</sub> &middot; h<sub>i</sub><sup>k</sup>`)}</td><td class="ctr">C<sub>s</sub> &times; W<sub>t</sub></td><td class="ctr">C<sub>v${D.toLowerCase()}</sub> &times; V<sub>${D.toLowerCase()}</sub></td><td class="ctr">&Sigma; F<sub>${D.toLowerCase()}</sub> (dari atas)</td><td class="ctr">${frac(`F<sub>${D.toLowerCase()}</sub>`, `${nPortal}`)}</td></tr>${rowsDir.join('')}<tr class="tot-row"><td class="ctr">&Sigma;</td><td></td><td class="num">${f(Wt)}</td><td class="num">${f(sumWhk, 2)}</td><td class="num">1,0000</td><td></td><td class="num"><span class="ans">${f(V)}</span></td><td></td><td class="num">${f(V / nPortal)}</td></tr></tbody></table></div>`);
       dirResults[D] = { Tp, Sa: specFunc(Tp), FArr, V, Cs };
     });
 
