@@ -131,6 +131,20 @@ button.s{background:#475569}button.p{background:#0f766e}
     </div>
   </div>
 
+  <div class="card">
+    <h2>4. Mode Periode Getar Struktur (SNI 1726:2019 Pasal 7.8.2)</h2>
+    <div class="g">
+      <label><span>Mode Periode (T)</span><select id="tMode" onchange="toggleTMode()">
+        <option value="sap">Mode SAP2000 (T<sub>SAP</sub> dibatasi T<sub>a</sub> &le; T &le; C<sub>u</sub>T<sub>a</sub>)</option>
+        <option value="max">Mode Maks (T = C<sub>u</sub>T<sub>a</sub>)</option>
+        <option value="min" selected>Mode Min (T = T<sub>a</sub>)</option>
+      </select></label>
+      <label class="t-sap" style="display:none"><span>T<sub>x</sub> SAP2000 (detik)</span><input id="TsapX" value="0" type="number" step="0.001" min="0"></label>
+      <label class="t-sap" style="display:none"><span>T<sub>y</sub> SAP2000 (detik)</span><input id="TsapY" value="0" type="number" step="0.001" min="0"></label>
+    </div>
+    <p class="n">Mode SAP2000: jika T<sub>SAP</sub> &lt; T<sub>a</sub> dipakai T<sub>a</sub>; jika di antara T<sub>a</sub> dan C<sub>u</sub>T<sub>a</sub> dipakai T<sub>SAP</sub>; jika &gt; C<sub>u</sub>T<sub>a</sub> dipakai C<sub>u</sub>T<sub>a</sub>.</p>
+  </div>
+
   <div class="btn-row">
     <button type="button" onclick="run()">Hitung Jawaban</button>
     <button type="button" class="s" onclick="cp()">Salin Hasil (Word)</button>
@@ -181,6 +195,11 @@ function toggleSdlMode() {
   const m = $s('sdlMode');
   document.querySelectorAll('.sdl-lump').forEach(e => e.style.display = m === 'lump' ? 'flex' : 'none');
   document.querySelectorAll('.sdl-det').forEach(e => e.style.display = m === 'detail' ? 'flex' : 'none');
+}
+
+function toggleTMode() {
+  const m = $s('tMode');
+  document.querySelectorAll('.t-sap').forEach(e => e.style.display = m === 'sap' ? 'flex' : 'none');
 }
 
 function buildTriangleSVG(x1, x, x2, y1, y, y2, xS, yS, dX = 3, dY = 3) {
@@ -316,10 +335,12 @@ function run() {
     const sdlMode = $s('sdlMode'), sdl = $('sdl'), sdlr = $('sdlr');
     const tPles = $('tPles'), gPles = $('gPles'), wPlaf = $('wPlaf'), wMe = $('wMe'), wWp = $('wWp');
     const wd = $('wd'), ph = $('ph'), ll = $('ll'), lf = $('lf');
+    const tMode = $s('tMode');
 
     // ===== Sistem pemikul gaya seismik (Tabel 12 & Tabel 18 SNI 1726:2019) =====
-    const Rx = 8, Ox = 3, Cx = 5.5, CtX = 0.0466, xExpX = 0.9, TsapX = 0;
-    const Ry = 7, Oy = 2.5, Cy = 5.5, CtY = 0.0488, xExpY = 0.75, TsapY = 0;
+    const Rx = 8, Ox = 3, Cx = 5.5, CtX = 0.0466, xExpX = 0.9;
+    const Ry = 7, Oy = 2.5, Cy = 5.5, CtY = 0.0488, xExpY = 0.75;
+    const TsapX = $('TsapX') || 0, TsapY = $('TsapY') || 0;
     const sysXName = "Sistem Rangka Pemikul Momen Khusus (SRPMK)";
     const sysYName = "Sistem Ganda: SRPMK + Dinding Geser Beton Khusus";
 
@@ -636,10 +657,16 @@ function run() {
       const resCu = interpWithTriangle(SD1, SD1_COLS, CU_TAB, 'C<sub>u</sub>', 'S<sub>D1</sub>', 'Tabel 17 SNI 1726:2019');
       const Cu = resCu.val, Tmax = Cu * Ta;
       let Tp = Ta, tNote = `Dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`;
-      if (Tsap > 0) {
-        if (Tsap < Ta) { Tp = Ta; tNote = `T<sub>analisis</sub> (${f(Tsap, 3)} s) &lt; T<sub>a</sub> &rarr; dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
-        else if (Tsap > Tmax) { Tp = Tmax; tNote = `T<sub>analisis</sub> (${f(Tsap, 3)} s) &gt; C<sub>u</sub>T<sub>a</sub> &rarr; dibatasi <b>T = C<sub>u</sub>T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
-        else { Tp = Tsap; tNote = `T<sub>a</sub> &le; T<sub>analisis</sub> &le; C<sub>u</sub>T<sub>a</sub> &rarr; dipakai <b>T = ${f(Tp, 3)} s</b>`; }
+      if (tMode === 'max') {
+        Tp = Tmax; tNote = `Mode Maks &rarr; dipakai <b>T = C<sub>u</sub>T<sub>a</sub> = ${f(Tp, 3)} s</b>`;
+      } else if (tMode === 'min') {
+        Tp = Ta; tNote = `Mode Min &rarr; dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`;
+      } else {
+        // Mode SAP2000
+        if (Tsap <= 0) { Tp = Ta; tNote = `T<sub>SAP</sub> belum diisi &rarr; dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
+        else if (Tsap < Ta) { Tp = Ta; tNote = `T<sub>SAP</sub> (${f(Tsap, 3)} s) &lt; T<sub>a</sub> &rarr; dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
+        else if (Tsap > Tmax) { Tp = Tmax; tNote = `T<sub>SAP</sub> (${f(Tsap, 3)} s) &gt; C<sub>u</sub>T<sub>a</sub> &rarr; dibatasi <b>T = C<sub>u</sub>T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
+        else { Tp = Tsap; tNote = `T<sub>a</sub> &le; T<sub>SAP</sub> &le; C<sub>u</sub>T<sub>a</sub> &rarr; dipakai <b>T = T<sub>SAP</sub> = ${f(Tp, 3)} s</b>`; }
       }
       a(`<div class="eq-block"><div class="math-row">&bull; <b>Periode Pendekatan (T<sub>a</sub>)</b> = C<sub>t</sub> &times; h<sub>n</sub><sup>x</sup> = ${f(Ct, 4)} &times; (${f(H)})<sup>${f(xExp, 2)}</sup> = <span class="ans">${f(Ta, 3)} s</span></div></div>`);
       a(resCu.html);
@@ -693,6 +720,7 @@ function cp() {
   try { document.execCommand('copy'); } catch (e) {}
 }
 
+toggleTMode();
 updateBuildingProfile();
 run();
 </script>
