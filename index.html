@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheat GEMPA by.Sisyphuss_x22</title>
+<style>
+:root{--bg:#f1f5f9;--fg:#0f172a;--card:#fff;--bd:#cbd5e1;--ac:#1e40af;--mu:#475569;--in:#f8fafc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--bd:#475569;--ac:#93c5fd;--mu:#94a3b8;--in:#0f172a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+main{max-width:1020px;margin:auto;padding:16px}
+h1{font-size:1.25rem;margin:.2em 0}
+h2{font-size:.98rem;margin:0 0 10px;color:var(--ac);border-bottom:1.5px solid var(--bd);padding-bottom:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:.78rem;font-weight:600;color:var(--mu);gap:3px}
+input,select{padding:6px 8px;border:1px solid var(--bd);border-radius:5px;background:var(--in);color:var(--fg);font-size:.9rem;width:100%;box-sizing:border-box}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{background:#1e40af;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:.9rem;font-weight:600;cursor:pointer}
+button.s{background:#475569}button.p{background:#0f766e}
+.n{font-size:.8rem;color:var(--mu);margin:5px 0 0}
+#out{background:#fff;color:#111827;padding:26px 32px;font-family:"Times New Roman",Cambria,Georgia,serif;font-size:14.5px;line-height:1.6;overflow-x:auto}
+.sec-head{font-size:15.5px;font-weight:700;text-decoration:underline;margin:16px 0 6px}
+.dik-list{margin:0 0 10px 16px;padding:0;list-style:none}
+.dik-sub{margin-left:18px}
+.step-alpha{font-size:15px;font-weight:700;margin:16px 0 6px}
+.step-lbl{font-weight:700;margin:10px 0 4px 16px}
+.eq-block{margin:4px 0 8px 16px;padding:4px 0 4px 10px;border-left:1.5px solid #94a3b8}
+.math-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:3px 0}
+.math-indent{padding-left:18px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:.95em}
+.frac>.num{border-bottom:1.1px solid #111827;padding:0 4px 1px;text-align:center}
+.frac>.den{padding:1px 4px 0;text-align:center}
+.ans{font-weight:700;text-decoration:underline}
+.interp-card{border:1px solid #cbd5e1;border-left:2.5px solid #475569;padding:8px 12px;margin:6px 0 10px 16px;background:#fafafa}
+.interp-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:center}
+@media (max-width:720px){.interp-grid{grid-template-columns:1fr}}
+.svg-wrap{background:#fff;border:1px solid #cbd5e1;padding:5px;text-align:center}
+.sc{overflow-x:auto;margin-left:16px}
+.tb{border-collapse:collapse;width:100%;font-size:13.5px;margin:5px 0 12px}
+.tb th,.tb td{border:1px solid #334155;padding:5px 8px;vertical-align:middle}
+.tb th{background:#f1f5f9;text-align:center}
+.tb td.num{text-align:right}.tb td.ctr{text-align:center}
+.tb tr.sub-row td{background:#f8fafc;font-weight:700}
+.tb tr.tot-row td{background:#f1f5f9;font-weight:700}
+.cell-active{background:#fef08a!important;border:2px solid #ca8a04!important;font-weight:700}
+.cell-bracket{background:#fef9c3!important;font-weight:700}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 8px 16px}
+@media (max-width:760px){.chart-row{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:10.5pt}.no-print{display:none!important}main{max-width:100%;padding:0}.card{border:none;padding:0;margin:0}#out{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="no-print">
+  <h1>Cheat GEMPA by.Sisyphuss_x22 </h1>
+  <p class="n">Pilih jenis gedung; kategori risiko, faktor keutamaan gempa (I<sub>e</sub>), dan reduksi beban hidup otomatis menyesuaikan. Arah X = SRPMK; Arah Y = SRPMK + Dinding Geser.</p>
+
+  <div class="card">
+    <h2>1. Parameter Lokasi &amp; Fungsi Gedung (SNI 1726:2019 Pasal 4 – 6)</h2>
+    <div class="g">
+      <label><span>Jenis / Fungsi Gedung</span><select id="buildingType" onchange="updateBuildingProfile()">
+        <option value="rs" selected>Gedung Rumah Sakit / Fasilitas Kesehatan (Kategori IV, Ie = 1,5 | Reduksi LL = 30%)</option>
+        <option value="umum">Gedung Perkantoran / Hunian / Apartemen (Kategori II, Ie = 1,0 | Reduksi LL = 30%)</option>
+        <option value="sekolah">Gedung Sekolah / Fasilitas Pendidikan (Kategori III, Ie = 1,25 | Reduksi LL = 50%)</option>
+        <option value="publik">Gedung Pertemuan / Publik Kapasitas Besar (Kategori III, Ie = 1,25 | Reduksi LL = 50%)</option>
+        <option value="darurat">Pusat Pengendalian Bencana / Militer (Kategori IV, Ie = 1,5 | Reduksi LL = 50%)</option>
+        <option value="gudang">Gudang / Pertanian / Penyimpanan (Kategori I, Ie = 1,0 | Reduksi LL = 80%)</option>
+      </select></label>
+      <label><span>Judul Proyek</span><input id="proj" value="Gedung Rumah Sakit" type="text"></label>
+      <label><span>Lokasi</span><input id="loc" value="Kab. Kaur, Bengkulu" type="text"></label>
+      <label><span>S<sub>s</sub> (g) — Percepatan 0,2 detik</span><input id="Ss" value="0.90" type="number" step="0.01"></label>
+      <label><span>S<sub>1</sub> (g) — Percepatan 1,0 detik</span><input id="S1" value="0.40" type="number" step="0.01"></label>
+      <label><span>Kelas Situs (Tabel 5)</span><select id="site">
+        <option value="SA">SA (Batuan Keras)</option>
+        <option value="SB">SB (Batuan)</option>
+        <option value="SC" selected>SC (Tanah Keras / Sangat Padat)</option>
+        <option value="SD">SD (Tanah Sedang)</option>
+        <option value="SE">SE (Tanah Lunak)</option>
+      </select></label>
+      <label><span>Kategori Risiko (Otomatis)</span><input id="riskDisplay" value="Kategori Risiko IV (Ie = 1,5)" readonly style="font-weight:bold"></label>
+      <input type="hidden" id="riskVal" value="IV|1.5">
+      <label><span>T<sub>L</sub> (detik) — Peta Transisi</span><input id="TL" value="20" type="number" step="1"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Geometri &amp; Dimensi Elemen Struktur (balok &amp; kolom berada di as)</h2>
+    <div class="g">
+      <label><span>Jumlah Lantai Total (termasuk atap)</span><input id="n" value="7" type="number" min="1"></label>
+      <label><span>Tinggi Lantai Dasar h<sub>1</sub> (m)</span><input id="h1" value="4.25" type="number" step="0.01"></label>
+      <label><span>Tinggi Lantai Tipikal h<sub>i</sub> (m)</span><input id="h" value="3.75" type="number" step="0.01"></label>
+      <label><span>Jumlah Bentang Arah X (n<sub>x</sub>)</span><input id="nx" value="5" type="number" min="1"></label>
+      <label><span>Panjang Bentang Arah X (L<sub>x</sub>, m)</span><input id="Lx" value="6.0" type="number" step="0.01"></label>
+      <label><span>Jumlah Bentang Arah Y (n<sub>y</sub>)</span><input id="ny" value="3" type="number" min="1"></label>
+      <label><span>Panjang Bentang Arah Y (L<sub>y</sub>, m)</span><input id="Ly" value="5.0" type="number" step="0.01"></label>
+      <label><span>Tebal Pelat Lantai t<sub>s</sub> (m)</span><input id="ts" value="0.18" type="number" step="0.01"></label>
+      <label><span>Tebal Pelat Atap t<sub>sr</sub> (m)</span><input id="tsr" value="0.18" type="number" step="0.01"></label>
+      <label><span>Lebar Balok b<sub>b</sub> (m)</span><input id="bb" value="0.50" type="number" step="0.01"></label>
+      <label><span>Tinggi Balok h<sub>b</sub> (m)</span><input id="hb" value="0.70" type="number" step="0.01"></label>
+      <label><span>Dimensi Kolom Persegi c (m)</span><input id="c" value="0.75" type="number" step="0.01"></label>
+      <label><span>Grid Dinding Geser (no. as X, pisah koma)</span><input id="wg" value="2,5" type="text"></label>
+      <label><span>Bentang Y tempat Dinding Geser (no.)</span><input id="wb" value="2" type="number" min="1"></label>
+      <label><span>Tebal Dinding Geser t<sub>w</sub> (m)</span><input id="tw" value="0.30" type="number" step="0.01"></label>
+      <label><span>Panjang Dinding Geser c/c L<sub>w</sub> (m)</span><input id="Lw" value="5.0" type="number" step="0.01"></label>
+      <label><span>Elemen Pembatas Kolom b<sub>d</sub> (m)</span><input id="bd" value="0.90" type="number" step="0.01"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Pembebanan Gravitasi &amp; Beban Seismik Efektif (SNI 1726:2019 Pasal 7.7.2)</h2>
+    <div class="g">
+      <label><span>Kuat Tekan Beton f’<sub>c</sub> (MPa)</span><input id="fc" value="30" type="number" step="1"></label>
+      <label><span>Tegangan Leleh Baja f<sub>y</sub> (MPa)</span><input id="fy" value="400" type="number" step="10"></label>
+      <label><span>Berat Jenis Beton Bertulang &gamma;<sub>c</sub> (kN/m³)</span><input id="gam" value="24" type="number" step="0.1"></label>
+      <label><span>Format Beban Mati Tambahan (SDL)</span><select id="sdlMode" onchange="toggleSdlMode()">
+        <option value="lump" selected>Gabungan (w_sdl lantai &amp; atap langsung)</option>
+        <option value="detail">Rinci (Plesteran Keramik, Plafond, M &amp; E)</option>
+      </select></label>
+      <label class="sdl-lump"><span>SDL Lantai Tipikal w<sub>sdl</sub> (kN/m²)</span><input id="sdl" value="1.50" type="number" step="0.01"></label>
+      <label class="sdl-lump"><span>SDL Pelat Atap w<sub>sdl,atap</sub> (kN/m²)</span><input id="sdlr" value="0.50" type="number" step="0.01"></label>
+      <label class="sdl-det" style="display:none"><span>Tebal Plesteran Keramik (cm)</span><input id="tPles" value="1.5" type="number" step="0.1"></label>
+      <label class="sdl-det" style="display:none"><span>&gamma; Plesteran Keramik (kN/m³)</span><input id="gPles" value="20" type="number" step="0.5"></label>
+      <label class="sdl-det" style="display:none"><span>Berat Plafond w<sub>plaf</sub> (kN/m²)</span><input id="wPlaf" value="0.10" type="number" step="0.01"></label>
+      <label class="sdl-det" style="display:none"><span>Berat M &amp; E w<sub>m&amp;e</sub> (kN/m²)</span><input id="wMe" value="0.20" type="number" step="0.01"></label>
+      <label class="sdl-det" style="display:none"><span>Waterproofing Atap w<sub>wp</sub> (kN/m²)</span><input id="wWp" value="0" type="number" step="0.01"></label>
+      <label><span>Beban Dinding Keliling / Partisi (kN/m²)</span><input id="wd" value="0" type="number" step="0.1"></label>
+      <label><span>Beban Terpusat di Atap / Penthouse (kN)</span><input id="ph" value="1000" type="number" step="1"></label>
+      <label><span>Beban Hidup Lantai w<sub>live</sub> (kN/m²)</span><input id="ll" value="2.50" type="number" step="0.01"></label>
+      <label><span>Koef. Reduksi LL Gempa (Otomatis)</span><input id="lf" value="0.30" type="number" step="0.05"></label>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" onclick="run()">Hitung Jawaban</button>
+    <button type="button" class="s" onclick="cp()">Salin Hasil (Word)</button>
+    <button type="button" class="p" onclick="window.print()">Cetak / PDF</button>
+  </div>
+</div>
+
+<div class="card" id="out">Tekan “Hitung Jawaban”.</div>
+</main>
+
+<script>
+const $ = id => parseFloat(document.getElementById(id).value);
+const $s = id => document.getElementById(id).value;
+const f = (v, d = 2) => {
+  if (!isFinite(v)) return '-';
+  const p = (+v).toFixed(d).split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return p.length > 1 ? p[0] + ',' + p[1] : p[0];
+};
+const frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+
+const SS_COLS = [0.25, 0.50, 0.75, 1.00, 1.25, 1.50];
+const FA_TAB = {SA:[0.8,0.8,0.8,0.8,0.8,0.8],SB:[0.9,0.9,0.9,0.9,0.9,0.9],SC:[1.3,1.3,1.2,1.2,1.2,1.2],SD:[1.6,1.4,1.2,1.1,1.0,1.0],SE:[2.4,1.7,1.3,1.1,0.9,0.8]};
+const S1_COLS = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60];
+const FV_TAB = {SA:[0.8,0.8,0.8,0.8,0.8,0.8],SB:[0.8,0.8,0.8,0.8,0.8,0.8],SC:[1.5,1.5,1.5,1.5,1.5,1.4],SD:[2.4,2.2,2.0,1.9,1.8,1.7],SE:[4.2,3.3,2.8,2.4,2.2,2.0]};
+const SD1_COLS = [0.10, 0.15, 0.20, 0.30, 0.40];
+const CU_TAB = [1.7, 1.6, 1.5, 1.4, 1.4];
+const SITE_LABELS = {SA:'SA (Batuan Keras)',SB:'SB (Batuan)',SC:'SC (Tanah Keras / Sangat Padat)',SD:'SD (Tanah Sedang)',SE:'SE (Tanah Lunak)'};
+
+function updateBuildingProfile() {
+  const map = {
+    rs: ['IV', 1.5, 'Gedung Rumah Sakit', 0.30],
+    umum: ['II', 1.0, 'Gedung Perkantoran / Hunian', 0.30],
+    sekolah: ['III', 1.25, 'Gedung Sekolah / Fasilitas Pendidikan', 0.50],
+    publik: ['III', 1.25, 'Gedung Pertemuan / Publik', 0.50],
+    darurat: ['IV', 1.5, 'Pusat Pengendalian Bencana / Militer', 0.50],
+    gudang: ['I', 1.0, 'Gudang / Penyimpanan', 0.80]
+  };
+  const [cat, ie, name, lfAuto] = map[$s('buildingType')] || map.umum;
+  document.getElementById('proj').value = name;
+  document.getElementById('riskDisplay').value = `Kategori Risiko ${cat} (Ie = ${f(ie, 2)})`;
+  document.getElementById('riskVal').value = `${cat}|${ie}`;
+  document.getElementById('lf').value = lfAuto.toFixed(2);
+  if (document.getElementById('out').innerHTML !== 'Tekan “Hitung Jawaban”.') run();
+}
+
+function toggleSdlMode() {
+  const m = $s('sdlMode');
+  document.querySelectorAll('.sdl-lump').forEach(e => e.style.display = m === 'lump' ? 'flex' : 'none');
+  document.querySelectorAll('.sdl-det').forEach(e => e.style.display = m === 'detail' ? 'flex' : 'none');
+}
+
+function buildTriangleSVG(x1, x, x2, y1, y, y2, xS, yS, dX = 3, dY = 3) {
+  const W = 330, H = 195, xL = 58, xR = 278, yT = 34, yB = 144;
+  const r = (x - x1) / (x2 - x1), xM = xL + r * (xR - xL), desc = y2 < y1;
+  const yM = desc ? yB - (1 - r) * (yB - yT) : yB - r * (yB - yT);
+  const mk = `<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>`;
+  const big = desc ? `${xL},${yT} ${xL},${yB} ${xR},${yB}` : `${xL},${yB} ${xR},${yB} ${xR},${yT}`;
+  const sm = desc ? `${xM},${yM} ${xM},${yB} ${xR},${yB}` : `${xL},${yB} ${xM},${yB} ${xM},${yM}`;
+  const p1 = desc ? [xL, yT] : [xL, yB], p2 = desc ? [xR, yB] : [xR, yT];
+  const tx = (px, py, t, anc, cl, w) => `<text x="${px}" y="${py}" text-anchor="${anc}" font-size="10.5" ${w ? 'font-weight="bold"' : ''} fill="${cl}">${t}</text>`;
+  const dxA = desc ? [xM, xR, x2 - x] : [xL, xM, x - x1];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:330px;height:auto">${mk}
+    <polygon points="${big}" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <polygon points="${sm}" fill="#dbeafe" fill-opacity="0.85" stroke="#1d4ed8" stroke-width="1.8"/>
+    <circle cx="${p1[0]}" cy="${p1[1]}" r="3.2" fill="#b45309"/><circle cx="${xM}" cy="${yM}" r="3.8" fill="#1d4ed8"/><circle cx="${p2[0]}" cy="${p2[1]}" r="3.2" fill="#b45309"/>
+    ${tx(p1[0] - 5, p1[1] + 4, `${yS}₁=${f(y1, dY)}`, 'end', '#92400e', 1)}
+    ${desc ? tx(xM + 5, yM - 5, `${yS}=${f(y, dY)}`, 'start', '#1e40af', 1) : tx(xM - 5, yM - 5, `${yS}=${f(y, dY)}`, 'end', '#1e40af', 1)}
+    ${tx(p2[0] + 5, p2[1] + 4, `${yS}₂=${f(y2, dY)}`, 'start', '#92400e', 1)}
+    ${tx(xL, yB + 15, `${xS}₁=${f(x1, dX)}`, 'middle', '#334155')}${tx(xM, yB + 15, `${xS}=${f(x, dX)}`, 'middle', '#1d4ed8', 1)}${tx(xR, yB + 15, `${xS}₂=${f(x2, dX)}`, 'middle', '#334155')}
+    <line x1="${dxA[0]}" y1="${yB + 25}" x2="${dxA[1]}" y2="${yB + 25}" stroke="#1d4ed8" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="${(dxA[0] + dxA[1]) / 2}" y="${yB + 23}" text-anchor="middle" font-size="9" fill="#1d4ed8">Δ${xS}=${f(dxA[2], dX)}</text>
+    <line x1="${xL}" y1="${yB + 39}" x2="${xR}" y2="${yB + 39}" stroke="#475569" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="${(xL + xR) / 2}" y="${yB + 37}" text-anchor="middle" font-size="9" fill="#334155">Δ${xS}ₜ=${f(x2 - x1, dX)}</text>
+  </svg>`;
+}
+
+function interpWithTriangle(x, xs, ys, ySym, xSym, ref, dX = 3, dY = 3) {
+  const n = xs.length;
+  const one = (i, txt) => ({ val: ys[i], idx: [i], html: `<div class="eq-block"><div class="math-row">${txt} &rArr; <b>${ySym}</b> = <span class="ans">${f(ys[i], dY)}</span></div></div>` });
+  if (x <= xs[0]) return one(0, `Karena ${xSym} = ${f(x, dX)} &le; ${f(xs[0], dX)} (${ref})`);
+  if (x >= xs[n - 1]) return one(n - 1, `Karena ${xSym} = ${f(x, dX)} &ge; ${f(xs[n - 1], dX)} (${ref})`);
+  for (let i = 0; i < n; i++) if (Math.abs(x - xs[i]) < 1e-9) return one(i, `Untuk ${xSym} = ${f(x, dX)} (${ref})`);
+  for (let i = 0; i < n - 1; i++) {
+    if (x > xs[i] && x < xs[i + 1]) {
+      const x1 = xs[i], x2 = xs[i + 1], y1 = ys[i], y2 = ys[i + 1];
+      const v = y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+      if (Math.abs(y1 - y2) < 1e-9)
+        return { val: v, idx: [i, i + 1], html: `<div class="eq-block"><div class="math-row">Untuk ${xSym} = ${f(x, dX)} di antara ${f(x1, dX)} (${f(y1, dY)}) dan ${f(x2, dX)} (${f(y2, dY)}) &rArr; <b>${ySym}</b> = <span class="ans">${f(v, dY)}</span></div></div>` };
+      const desc = y2 < y1, svg = buildTriangleSVG(x1, x, x2, y1, v, y2, xSym, ySym, dX, dY);
+      const dxT = x2 - x1, dxS = desc ? x2 - x : x - x1, dyT = Math.abs(y2 - y1), dyS = dxS / dxT * dyT;
+      const yb = desc ? y2 : y1;
+      const L = desc ? [`${ySym} &minus; ${ySym}<sub>2</sub>`, `${ySym}<sub>1</sub> &minus; ${ySym}<sub>2</sub>`, `${xSym}<sub>2</sub> &minus; ${xSym}`, `${xSym}<sub>2</sub> &minus; ${xSym}<sub>1</sub>`] : [`${ySym} &minus; ${ySym}<sub>1</sub>`, `${ySym}<sub>2</sub> &minus; ${ySym}<sub>1</sub>`, `${xSym} &minus; ${xSym}<sub>1</sub>`, `${xSym}<sub>2</sub> &minus; ${xSym}<sub>1</sub>`];
+      const dyTs = f(dyT, dY);
+      const st = `<div><b>Interpolasi Segitiga Sebangun (${ref}):</b></div>
+        <div class="math-row math-indent">${frac(L[0], L[1])} = ${frac(L[2], L[3])}</div>
+        <div class="math-row math-indent"><b>${ySym}</b> = ${f(yb, dY)} + ${frac(f(dxS, dX), f(dxT, dX))} &times; ${dyTs} = ${f(yb, dY)} + ${f(dyS, 4)} = <span class="ans">${f(v, dY)}</span></div>`;
+      return { val: v, idx: [i, i + 1], html: `<div class="interp-card"><div class="interp-grid"><div>${st}</div><div class="svg-wrap">${svg}</div></div></div>` };
+    }
+  }
+}
+
+function renderSniSiteTable(title, paramLabel, cols, hdrs, tab, aSite, aIdx) {
+  let h = `<div style="font-weight:700;margin:6px 0 3px 16px">${title}</div><div class="sc"><table class="tb"><thead>
+    <tr><th rowspan="2" style="width:95px">Kelas Situs</th><th colspan="${cols.length}">${paramLabel}</th></tr>
+    <tr>${hdrs.map((t, ci) => `<th class="${aIdx.includes(ci) ? 'cell-bracket' : ''}">${t}</th>`).join('')}</tr></thead><tbody>`;
+  for (const s of ['SA', 'SB', 'SC', 'SD', 'SE']) {
+    const isRow = s === aSite;
+    h += `<tr><td class="ctr ${isRow ? 'cell-bracket' : ''}"><b>${s}</b></td>`;
+    tab[s].forEach((val, ci) => {
+      const act = isRow && aIdx.includes(ci);
+      h += `<td class="ctr ${act ? (aIdx.length === 1 ? 'cell-active' : 'cell-bracket') : (isRow ? 'sub-row' : '')}">${f(val, 1)}</td>`;
+    });
+    h += `</tr>`;
+  }
+  return h + `</tbody></table></div>`;
+}
+
+function buildSpectrumSVG(SDS, SD1, T0, Ts, TL, Tx, Ty, Sax, Say) {
+  const W = 450, H = 225, pL = 50, pR = 20, pT = 20, pB = 40, gW = W - pL - pR, gH = H - pT - pB;
+  const tMax = Math.max(4.0, Math.ceil(Ts * 4)), saMax = Math.max(SDS * 1.18, 0.2);
+  const toX = t => pL + (Math.min(t, tMax) / tMax) * gW, toY = sa => pT + gH - (sa / saMax) * gH;
+  const pts = [];
+  for (let i = 0; i <= 150; i++) {
+    const t = (i / 150) * tMax;
+    const sa = t < T0 ? SDS * (0.4 + 0.6 * t / T0) : (t <= Ts ? SDS : (t <= TL ? SD1 / t : SD1 * TL / (t * t)));
+    pts.push(`${toX(t).toFixed(1)},${toY(sa).toFixed(1)}`);
+  }
+  const ds = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#94a3b8" stroke-dasharray="3,3"/>`;
+  return `<div class="svg-wrap"><div style="font-weight:700;font-size:12.5px;margin-bottom:3px">Spektrum Respons Desain (SNI 1726:2019 Ps. 6.4)</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:450px;height:auto">
+      <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + gH}" stroke="#334155" stroke-width="1.4"/>
+      <line x1="${pL}" y1="${pT + gH}" x2="${pL + gW}" y2="${pT + gH}" stroke="#334155" stroke-width="1.4"/>
+      ${ds(pL, toY(SDS), toX(Ts), toY(SDS))}${ds(toX(T0), toY(SDS), toX(T0), pT + gH)}${ds(toX(Ts), toY(SDS), toX(Ts), pT + gH)}
+      <polyline fill="none" stroke="#1d4ed8" stroke-width="2.4" points="${pts.join(' ')}"/>
+      <circle cx="${toX(Tx)}" cy="${toY(Sax)}" r="4.2" fill="#dc2626"/>
+      <text x="${toX(Tx) + 5}" y="${toY(Sax) - 5}" font-size="9.2" font-weight="bold" fill="#dc2626">Tx=${f(Tx, 2)}s (Sa=${f(Sax, 3)}g)</text>
+      <circle cx="${toX(Ty)}" cy="${toY(Say)}" r="4.2" fill="#059669"/>
+      <text x="${toX(Ty) + 5}" y="${toY(Say) + 12}" font-size="9.2" font-weight="bold" fill="#059669">Ty=${f(Ty, 2)}s (Sa=${f(Say, 3)}g)</text>
+      <text x="${pL - 5}" y="${toY(SDS) + 4}" text-anchor="end" font-size="9" font-weight="bold" fill="#1e3a8a">SDS=${f(SDS, 3)}</text>
+      <text x="${pL - 5}" y="${toY(0.4 * SDS) + 4}" text-anchor="end" font-size="8.5" fill="#475569">0,4SDS=${f(0.4 * SDS, 3)}</text>
+      <text x="${toX(T0)}" y="${pT + gH + 13}" text-anchor="middle" font-size="8.8" fill="#334155">T0=${f(T0, 2)}</text>
+      <text x="${toX(Ts)}" y="${pT + gH + 24}" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1e3a8a">Ts=${f(Ts, 2)}</text>
+      <text x="${pL + gW / 2}" y="${H - 4}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e293b">Periode, T (detik)</text>
+      <text x="13" y="${pT + gH / 2}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e293b" transform="rotate(-90, 13, ${pT + gH / 2})">Sa (g)</text>
+    </svg></div>`;
+}
+
+function buildLateralChartSVG(fl, FxA, FyA) {
+  const n = fl.length, W = 450, rowH = 21, pL = 62, pR = 62, pT = 24, pB = 20;
+  const H = Math.max(210, pT + pB + n * rowH), gW = W - pL - pR, maxF = Math.max(...FxA, ...FyA, 1);
+  let bars = '';
+  for (let idx = 0; idx < n; idx++) {
+    const j = n - 1 - idx, y = pT + idx * rowH, wX = FxA[j] / maxF * gW, wY = FyA[j] / maxF * gW;
+    bars += `<text x="${pL - 5}" y="${y + 12}" text-anchor="end" font-size="9.2" font-weight="bold" fill="#1e293b">Lt. ${fl[j].i}</text>
+      <rect x="${pL}" y="${y + 2}" width="${wX.toFixed(1)}" height="7" fill="#2563eb" rx="1"/>
+      <rect x="${pL}" y="${y + 10}" width="${wY.toFixed(1)}" height="7" fill="#0d9488" rx="1"/>
+      <text x="${pL + Math.max(wX, wY) + 4}" y="${y + 12}" font-size="8.3" fill="#334155">${f(FxA[j], 1)} / ${f(FyA[j], 1)} kN</text>`;
+  }
+  return `<div class="svg-wrap"><div style="font-weight:700;font-size:12.5px;margin-bottom:3px">Distribusi Gaya Lateral F<sub>x</sub> (Arah X vs Arah Y)</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:450px;height:auto">
+      <rect x="${pL}" y="5" width="9" height="6.5" fill="#2563eb"/><text x="${pL + 13}" y="12" font-size="8.8" fill="#1e293b">Arah X (kN)</text>
+      <rect x="${pL + 82}" y="5" width="9" height="6.5" fill="#0d9488"/><text x="${pL + 95}" y="12" font-size="8.8" fill="#1e293b">Arah Y (kN)</text>
+      <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + n * rowH}" stroke="#334155" stroke-width="1.2"/>${bars}</svg></div>`;
+}
+
+function run() {
+  try {
+    const o = [], a = s => o.push(s);
+    const proj = $s('proj'), loc = $s('loc');
+    const Ss = $('Ss'), S1 = $('S1'), site = $s('site'), TL = $('TL');
+    const [riskCat, IeStr] = $s('riskVal').split('|');
+    const Ie = parseFloat(IeStr);
+
+    const n = Math.max(1, Math.round($('n')));
+    const h1 = $('h1'), h = $('h'), nx = Math.max(1, Math.round($('nx'))), Lx = $('Lx'), ny = Math.max(1, Math.round($('ny'))), Ly = $('Ly');
+    const ts = $('ts'), tsr = $('tsr'), bb = $('bb'), hb = $('hb'), c = $('c');
+    const tw = $('tw'), Lw = $('Lw'), bd = $('bd');
+    const wallGrids = [...new Set($s('wg').split(',').map(s => parseInt(s.trim())).filter(g => g >= 1 && g <= nx + 1))];
+    const wallBay = Math.min(Math.max(Math.round($('wb')) || 1, 1), ny);
+    const nw = wallGrids.length;
+    const fc = $('fc'), fy = $('fy'), gam = $('gam');
+    const sdlMode = $s('sdlMode'), sdl = $('sdl'), sdlr = $('sdlr');
+    const tPles = $('tPles'), gPles = $('gPles'), wPlaf = $('wPlaf'), wMe = $('wMe'), wWp = $('wWp');
+    const wd = $('wd'), ph = $('ph'), ll = $('ll'), lf = $('lf');
+
+    // ===== Sistem pemikul gaya seismik (Tabel 12 & Tabel 18 SNI 1726:2019) =====
+    const Rx = 8, Ox = 3, Cx = 5.5, CtX = 0.0466, xExpX = 0.9, TsapX = 0;
+    const Ry = 7, Oy = 2.5, Cy = 5.5, CtY = 0.0488, xExpY = 0.75, TsapY = 0;
+    const sysXName = "Sistem Rangka Pemikul Momen Khusus (SRPMK)";
+    const sysYName = "Sistem Ganda: SRPMK + Dinding Geser Beton Khusus";
+
+    const H = h1 + (n - 1) * h;
+    const Bx = nx * Lx, By = ny * Ly, A = Bx * By;
+    const ncTotal = (nx + 1) * (ny + 1);
+    const nb = 0, ncr = ncTotal;
+
+    // Panjang balok: seluruh bentang bersih antar muka kolom pada semua garis grid
+    const nBalokX = (ny + 1) * nx, LBalokX = Math.max(Lx - c, 0);
+    const nBalokY = (nx + 1) * ny, LBalokY = Math.max(Ly - c, 0);
+    const LbX = nBalokX * LBalokX, LbY = nBalokY * LBalokY;
+    const LbTotal = LbX + LbY;
+    const LwNet = Math.max(Lw - bd, 0);
+    const keliling = 2 * (Bx + By);
+
+    // ===== Hitung Luas Pelat Bersih: Tipe 1 (Full Balok) & Tipe 2 (1 Sisi Dinding Geser) =====
+    const wallSet = new Set(wallGrids);
+    let countT1 = 0, countT2 = 0, countT3 = 0;
+    for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+      const wL = wallSet.has(i) && j === wallBay;
+      const wR = wallSet.has(i + 1) && j === wallBay;
+      const nW = (wL ? 1 : 0) + (wR ? 1 : 0);
+      if (nW === 0) countT1++;
+      else if (nW === 1) countT2++;
+      else countT3++;
+    }
+
+    const halfB = bb / 2, halfW = tw / 2, halfC = c / 2, halfBd = bd / 2;
+
+    // Tipe 1: Full balok (4 sisi balok, 4 sudut kolom)
+    const lx1 = Lx - halfB - halfB, ly1 = Ly - halfB - halfB;
+    const rect1 = lx1 * ly1;
+    const dxCol = Math.max(halfC - halfB, 0), dyCol = Math.max(halfC - halfB, 0);
+    const aCol = dxCol * dyCol;
+    const corner1 = 4 * aCol;
+    const net1 = rect1 - corner1;
+
+    // Tipe 2: 1 sisi dinding geser & 3 sisi balok (2 sudut elemen pembatas, 2 sudut kolom)
+    const lx2 = Lx - halfW - halfB, ly2 = Ly - halfB - halfB;
+    const rect2 = lx2 * ly2;
+    const dxBd = Math.max(halfBd - halfW, 0), dyBd = Math.max(halfBd - halfB, 0);
+    const aBd = dxBd * dyBd;
+    const corner2 = 2 * aBd + 2 * aCol;
+    const net2 = rect2 - corner2;
+
+    // Jika ada panel dengan 2 sisi dinding geser berhadapan
+    const lx3 = Lx - halfW - halfW, ly3 = Ly - halfB - halfB;
+    const rect3 = lx3 * ly3;
+    const corner3 = 4 * aBd;
+    const net3 = rect3 - corner3;
+
+    const typeList = [];
+    if (countT1 > 0) {
+      typeList.push({
+        idx: 1, name: 'Full balok (4 sisi balok)', count: countT1,
+        perPanel: net1, tot: countT1 * net1,
+        formulaHtml: `<div class="eq-block">
+          <div class="math-row"><b>Tipe 1 &mdash; Full balok</b> (${countT1} pelat)</div>
+          <div class="math-row">&bull; Panjang pelat = ${f(Lx, 2)} &minus; ${f(halfB, 3)} &minus; ${f(halfB, 3)} = <b>${f(lx1, 3)} m</b></div>
+          <div class="math-row">&bull; Lebar pelat = ${f(Ly, 2)} &minus; ${f(halfB, 3)} &minus; ${f(halfB, 3)} = <b>${f(ly1, 3)} m</b></div>
+          <div class="math-row">&bull; Luas kotak pelat = ${f(lx1, 3)} &times; ${f(ly1, 3)} = <b>${f(rect1, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Potongan 4 sudut kolom = 4 &times; (${f(dxCol, 3)} &times; ${f(dyCol, 3)}) = <b>${f(corner1, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Luas bersih 1 pelat = ${f(rect1, 4)} &minus; ${f(corner1, 4)} = <span class="ans">${f(net1, 4)} m&sup2;</span></div>
+        </div>`
+      });
+    }
+    if (countT2 > 0) {
+      const idx2 = typeList.length + 1;
+      typeList.push({
+        idx: idx2, name: '1 sisi dinding geser &amp; 3 sisi balok', count: countT2,
+        perPanel: net2, tot: countT2 * net2,
+        formulaHtml: `<div class="eq-block">
+          <div class="math-row"><b>Tipe ${idx2} &mdash; 1 sisi dinding geser &amp; 3 sisi balok</b> (${countT2} pelat)</div>
+          <div class="math-row">&bull; Panjang pelat = ${f(Lx, 2)} &minus; ${f(halfW, 3)} &minus; ${f(halfB, 3)} = <b>${f(lx2, 3)} m</b></div>
+          <div class="math-row">&bull; Lebar pelat = ${f(Ly, 2)} &minus; ${f(halfB, 3)} &minus; ${f(halfB, 3)} = <b>${f(ly2, 3)} m</b></div>
+          <div class="math-row">&bull; Luas kotak pelat = ${f(lx2, 3)} &times; ${f(ly2, 3)} = <b>${f(rect2, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Potongan 2 sudut elemen pembatas = 2 &times; (${f(dxBd, 3)} &times; ${f(dyBd, 3)}) = <b>${f(2 * aBd, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Potongan 2 sudut kolom = 2 &times; (${f(dxCol, 3)} &times; ${f(dyCol, 3)}) = <b>${f(2 * aCol, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Luas bersih 1 pelat = ${f(rect2, 4)} &minus; ${f(2 * aBd, 4)} &minus; ${f(2 * aCol, 4)} = <span class="ans">${f(net2, 4)} m&sup2;</span></div>
+        </div>`
+      });
+    }
+    if (countT3 > 0) {
+      const idx3 = typeList.length + 1;
+      typeList.push({
+        idx: idx3, name: '2 sisi dinding geser &amp; 2 sisi balok', count: countT3,
+        perPanel: net3, tot: countT3 * net3,
+        formulaHtml: `<div class="eq-block">
+          <div class="math-row"><b>Tipe ${idx3} &mdash; 2 sisi dinding geser &amp; 2 sisi balok</b> (${countT3} pelat)</div>
+          <div class="math-row">&bull; Panjang pelat = ${f(Lx, 2)} &minus; ${f(halfW, 3)} &minus; ${f(halfW, 3)} = <b>${f(lx3, 3)} m</b></div>
+          <div class="math-row">&bull; Lebar pelat = ${f(Ly, 2)} &minus; ${f(halfB, 3)} &minus; ${f(halfB, 3)} = <b>${f(ly3, 3)} m</b></div>
+          <div class="math-row">&bull; Luas kotak pelat = ${f(lx3, 3)} &times; ${f(ly3, 3)} = <b>${f(rect3, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Potongan 4 sudut elemen pembatas = 4 &times; (${f(dxBd, 3)} &times; ${f(dyBd, 3)}) = <b>${f(corner3, 4)} m&sup2;</b></div>
+          <div class="math-row">&bull; Luas bersih 1 pelat = ${f(rect3, 4)} &minus; ${f(corner3, 4)} = <span class="ans">${f(net3, 4)} m&sup2;</span></div>
+        </div>`
+      });
+    }
+
+    const Aplat = typeList.reduce((s, t) => s + t.tot, 0);
+
+    a(`<div style="font-weight:700;font-size:16px;margin-bottom:10px;text-align:center">${proj.toUpperCase()}</div>`);
+
+    const sdlInfo = sdlMode === 'detail'
+      ? `<div class="dik-sub">&bull; Plesteran keramik (${f(tPles, 1)} cm, &gamma; = ${f(gPles, 0)} kN/m&sup3;), Plafond (${f(wPlaf, 2)} kN/m&sup2;), M &amp; E (${f(wMe, 2)} kN/m&sup2;)${wWp > 0 ? `, Waterproofing atap (${f(wWp, 2)} kN/m&sup2;)` : ''}</div>`
+      : `<div class="dik-sub">&bull; Pada lantai tipikal = ${f(sdl, 2)} kN/m&sup2; ; Pada lantai atap = ${f(sdlr, 2)} kN/m&sup2;</div>`;
+
+    a(`<div class="sec-head">Diketahui :</div>
+    <ul class="dik-list">
+      <li>a) Lokasi bangunan : <b>${loc}</b> (S<sub>s</sub> = ${f(Ss, 3)} g ; S<sub>1</sub> = ${f(S1, 3)} g ; T<sub>L</sub> = ${f(TL, 0)} s)</li>
+      <li>b) Kondisi tanah : <b>${SITE_LABELS[site]}</b></li>
+      <li>c) Kategori risiko &amp; keutamaan : <b>Kategori Risiko ${riskCat}</b> (I<sub>e</sub> = ${f(Ie, 2)})</li>
+      <li>d) Tinggi bangunan : <b>${f(H)} m</b> (${n} lantai; lantai dasar h<sub>1</sub> = ${f(h1)} m ; tipikal h<sub>i</sub> = ${f(h)} m)</li>
+      <li>e) Denah bangunan : Arah X = ${nx} &times; ${f(Lx)} m (${f(Bx)} m) ; Arah Y = ${ny} &times; ${f(Ly)} m (${f(By)} m) ; Luas kotor A = ${f(A)} m&sup2;</li>
+      <li>f) Ketentuan bahan : f’<sub>c</sub> = ${f(fc, 0)} MPa ; f<sub>y</sub> = ${f(fy, 0)} MPa ; &gamma;<sub>c</sub> = ${f(gam, 0)} kN/m&sup3;</li>
+      <li>g) Beban rencana :
+        <div class="dik-sub">&bull; Beban hidup pada pelat = ${f(ll, 2)} kN/m&sup2; (koefisien reduksi beban hidup gempa = ${f(lf * 100, 0)}%)</div>
+        <div class="dik-sub">&bull; Beban mati tambahan (<i>Superimposed dead load</i>) :</div>
+        ${sdlInfo}
+        ${wd > 0 ? `<div class="dik-sub">&bull; Beban dinding keliling / partisi = ${f(wd, 2)} kN/m&sup2;</div>` : ''}
+        ${ph > 0 ? `<div class="dik-sub">&bull; Beban terpusat di atap / penthouse = ${f(ph, 0)} kN</div>` : ''}
+      </li>
+      <li>h) Tebal pelat lantai : ${f(ts * 1000, 0)} mm (pelat atap : ${f(tsr * 1000, 0)} mm)</li>
+      <li>i) Dimensi balok : ${f(bb * 1000, 0)} mm &times; ${f(hb * 1000, 0)} mm (berada di as)</li>
+      <li>j) Dimensi kolom : ${f(c * 1000, 0)} mm &times; ${f(c * 1000, 0)} mm</li>
+      <li>k) Dinding geser (<i>shear wall</i>) : tebal ${f(tw * 1000, 0)} mm, panjang c/c ${f(Lw)} m, di grid ${wallGrids.join(' &amp; ') || '-'} pada bentang Y ke-${wallBay} (${nw} buah)</li>
+      <li>l) Elemen pembatas : ${f(bd * 1000, 0)} mm &times; ${f(bd * 1000, 0)} mm</li>
+      <li>m) Sistem pemikul gaya seismik :
+        <div class="dik-sub">&bull; Arah X = ${sysXName} (R = ${f(Rx, 1)}, &Omega;<sub>0</sub> = ${f(Ox, 1)}, C<sub>d</sub> = ${f(Cx, 1)}, C<sub>t</sub> = ${f(CtX, 4)}, x = ${f(xExpX, 2)})</div>
+        <div class="dik-sub">&bull; Arah Y = ${sysYName} (R = ${f(Ry, 1)}, &Omega;<sub>0</sub> = ${f(Oy, 1)}, C<sub>d</sub> = ${f(Cy, 1)}, C<sub>t</sub> = ${f(CtY, 4)}, x = ${f(xExpY, 2)})</div>
+      </li>
+    </ul>`);
+
+    a(`<div class="sec-head">Ditanya :</div>
+    <ul class="dik-list">
+      <li>a) Parameter Spektrum Respons Desain &amp; Kategori Desain Seismik (KDS)</li>
+      <li>b) Berat Seismik Efektif Struktur (W) tiap lantai dan total</li>
+      <li>c) Gaya Geser Dasar Seismik (V<sub>x</sub>, V<sub>y</sub>) &amp; Beban Gaya Lateral per lantai (F<sub>x</sub>, F<sub>y</sub>)</li>
+    </ul>`);
+    a(`<div class="sec-head">Penyelesaian :</div>`);
+
+    // ===== a) Spektrum & KDS =====
+    a(`<div class="step-alpha">a) Parameter Spektrum Respons Desain &amp; Kategori Desain Seismik (KDS)</div>`);
+    a(`<div class="step-lbl">1. Koefisien Situs F<sub>a</sub> dan F<sub>v</sub> (SNI 1726:2019 Tabel 6 &amp; Tabel 7)</div>`);
+    const resFa = interpWithTriangle(Ss, SS_COLS, FA_TAB[site], 'y', 'x', 'Tabel 6 SNI 1726:2019');
+    const resFv = interpWithTriangle(S1, S1_COLS, FV_TAB[site], 'y', 'x', 'Tabel 7 SNI 1726:2019');
+    const fa = resFa.val, fv = resFv.val;
+
+    a(renderSniSiteTable('Tabel 6 SNI 1726:2019 — Koefisien Situs, F<sub>a</sub>', 'Parameter respons spektral percepatan gempa MCE<sub>R</sub> pada periode pendek, S<sub>s</sub>', SS_COLS,
+      ['S<sub>s</sub> &le; 0,25', 'S<sub>s</sub> = 0,5', 'S<sub>s</sub> = 0,75', 'S<sub>s</sub> = 1,0', 'S<sub>s</sub> = 1,25', 'S<sub>s</sub> &ge; 1,5'], FA_TAB, site, resFa.idx));
+    a(resFa.html);
+    a(renderSniSiteTable('Tabel 7 SNI 1726:2019 — Koefisien Situs, F<sub>v</sub>', 'Parameter respons spektral percepatan gempa MCE<sub>R</sub> pada periode 1 detik, S<sub>1</sub>', S1_COLS,
+      ['S<sub>1</sub> &le; 0,1', 'S<sub>1</sub> = 0,2', 'S<sub>1</sub> = 0,3', 'S<sub>1</sub> = 0,4', 'S<sub>1</sub> = 0,5', 'S<sub>1</sub> &ge; 0,6'], FV_TAB, site, resFv.idx));
+    a(resFv.html);
+
+    const SMS = fa * Ss, SM1 = fv * S1, SDS = 2 / 3 * SMS, SD1 = 2 / 3 * SM1;
+    const T0 = 0.2 * SD1 / SDS, Ts = SD1 / SDS;
+    const isIV = riskCat === 'IV', idxKDS = k => 'ABCDEF'.indexOf(k);
+    let KDS_S = SDS < 0.167 ? 'A' : (SDS < 0.33 ? (isIV ? 'C' : 'B') : (SDS < 0.50 ? (isIV ? 'D' : 'C') : 'D'));
+    let KDS_1 = SD1 < 0.067 ? 'A' : (SD1 < 0.133 ? (isIV ? 'C' : 'B') : (SD1 < 0.20 ? (isIV ? 'D' : 'C') : 'D'));
+    let noteS1 = '';
+    if (S1 >= 0.75) { KDS_S = KDS_1 = isIV ? 'F' : 'E'; noteS1 = ` (S<sub>1</sub> &ge; 0,75 g &rarr; KDS ${KDS_1}, Ps. 6.5)`; }
+    const KDS = idxKDS(KDS_S) >= idxKDS(KDS_1) ? KDS_S : KDS_1;
+
+    a(`<div class="step-lbl">2. Parameter Percepatan Spektral (S<sub>MS</sub>, S<sub>M1</sub>, S<sub>DS</sub>, S<sub>D1</sub>), Periode (T<sub>0</sub>, T<sub>s</sub>) &amp; KDS</div>
+    <div class="eq-block">
+      <div class="math-row">&bull; <b>S<sub>MS</sub></b> = F<sub>a</sub> &times; S<sub>s</sub> = ${f(fa, 3)} &times; ${f(Ss, 3)} = <span class="ans">${f(SMS, 3)} g</span> &nbsp;;&nbsp; <b>S<sub>M1</sub></b> = F<sub>v</sub> &times; S<sub>1</sub> = ${f(fv, 3)} &times; ${f(S1, 3)} = <span class="ans">${f(SM1, 3)} g</span></div>
+      <div class="math-row">&bull; <b>S<sub>DS</sub></b> = ${frac('2', '3')} &times; ${f(SMS, 3)} = <span class="ans">${f(SDS, 3)} g</span> &nbsp;;&nbsp; <b>S<sub>D1</sub></b> = ${frac('2', '3')} &times; ${f(SM1, 3)} = <span class="ans">${f(SD1, 3)} g</span></div>
+      <div class="math-row">&bull; <b>T<sub>0</sub></b> = 0,2 &times; ${frac(f(SD1, 3), f(SDS, 3))} = <span class="ans">${f(T0, 3)} s</span> &nbsp;;&nbsp; <b>T<sub>s</sub></b> = ${frac(f(SD1, 3), f(SDS, 3))} = <span class="ans">${f(Ts, 3)} s</span> &nbsp;;&nbsp; <b>T<sub>L</sub></b> = <span class="ans">${f(TL, 0)} s</span></div>
+      <div class="math-row">&bull; <b>KDS</b> : Tabel 8 (S<sub>DS</sub> = ${f(SDS, 3)} g) &rarr; KDS ${KDS_S} ; Tabel 9 (S<sub>D1</sub> = ${f(SD1, 3)} g) &rarr; KDS ${KDS_1}${noteS1} &rArr; Diambil <span class="ans">KDS ${KDS}</span></div>
+    </div>`);
+
+    // ===== b) Berat seismik =====
+    a(`<div class="step-alpha">b) Perhitungan Berat Seismik Efektif Struktur (W)</div>`);
+    a(`<div class="step-lbl">1. Hitung Luas Pelat Bersih</div>`);
+    typeList.forEach(tObj => a(tObj.formulaHtml));
+
+    a(`<div class="step-lbl">2. Rekapitulasi Luas Pelat Bersih</div>
+    <div class="sc"><table class="tb"><thead><tr><th>Tipe</th><th>Jenis Pelat</th><th>Jumlah</th><th>Luas Bersih 1 Pelat (m&sup2;)</th><th>Total Luas Bersih (m&sup2;)</th></tr></thead><tbody>
+    ${typeList.map(tObj => `<tr><td class="ctr"><b>Tipe ${tObj.idx}</b></td><td>${tObj.name}</td><td class="ctr">${tObj.count}</td><td class="num">${f(tObj.perPanel, 4)}</td><td class="num"><b>${f(tObj.tot, 4)}</b></td></tr>`).join('')}
+    <tr class="tot-row"><td colspan="2" class="ctr">TOTAL</td><td class="ctr">${nx * ny}</td><td></td><td class="num"><span class="ans">${f(Aplat, 4)}</span></td></tr>
+    </tbody></table></div>`);
+
+    const fl = [];
+    for (let i = 1; i <= n; i++) {
+      const isRoof = i === n, z = h1 + (i - 1) * h;
+      const ht = n === 1 ? h1 : (i === 1 ? h1 + h / 2 : (isRoof ? h / 2 : h));
+      const hw = Math.max(ht - hb, 0);
+      const tPelat = isRoof ? tsr : ts;
+
+      // 1. Balok
+      const Ab = bb * hb, Vb = Ab * LbTotal, wb = gam * Vb;
+      // 2. Kolom reguler & elemen pembatas
+      const Vcr = c * c * ncr * ht, Vcb = bd * bd * nb * ht, Vc = Vcr + Vcb, wc = gam * Vc;
+      // 3. Pelat
+      const Vs = Aplat * tPelat, ws = gam * Vs;
+      // 4. Dinding geser
+      const Aw = tw * LwNet, Vw = Aw * nw * hw, ww = gam * Vw;
+      const W_struktur = wb + wc + ws + ww;
+
+      // 5. Beban mati tambahan / superimposed
+      const vPles = Aplat * (tPles / 100);
+      const wPles = gPles * vPles;
+      const wPlafTot = wPlaf * Aplat;
+      const wMeTot = wMe * Aplat;
+      const wWpTot = isRoof ? (wWp * Aplat) : 0;
+      const wSdlArea = sdlMode === 'detail'
+        ? (wPles + wPlafTot + wMeTot + wWpTot)
+        : (isRoof ? sdlr : sdl) * Aplat;
+      const wDinding = wd * keliling * (isRoof ? 0 : hw);
+      const wPh = isRoof ? ph : 0;
+      const W_sdl = wSdlArea + wDinding + wPh;
+      const W_dl_sdl = W_struktur + W_sdl;
+
+      // 6. Beban hidup
+      const wLL_tot = ll * Aplat, wLL_eff = lf * wLL_tot;
+      fl.push({
+        i, isRoof, z, ht, hw, tPelat,
+        Ab, Vb, wb, Vcr, Vcb, Vc, wc,
+        Vs, ws, Aw, Vw, ww, W_struktur,
+        vPles, wPles, wPlafTot, wMeTot, wWpTot, wSdlArea, wDinding, wPh,
+        W_sdl, W_dl_sdl, wLL_tot, wLL_eff, W: W_dl_sdl + wLL_eff
+      });
+    }
+    const Wt = fl.reduce((s, x) => s + x.W, 0);
+
+    function renderFloorTable(d, title) {
+      const row = (e, p, v, w) => `<tr><td>${e}</td><td>${p}</td><td>${v}</td><td>${w}</td></tr>`;
+      const sec = t => `<tr><td colspan="4"><b>${t}</b></td></tr>`;
+      const tot = (t, w) => `<tr><td colspan="3"><b>${t}</b></td><td><b>${w}</b></td></tr>`;
+      const kali = vol => `${f(gam, 0)}&times;${f(vol, 2)} = ${f(gam * vol, 2)}`;
+
+      const rincianPelat = typeList
+        .map(tObj => `Tipe ${tObj.idx} (${tObj.name}): ${tObj.count} &times; ${f(tObj.perPanel, 4)} = ${f(tObj.tot, 4)} m&sup2;`)
+        .join('<br>');
+
+      let r = sec('Berat sendiri struktur');
+      r += row(
+        'Balok',
+        `A = ${f(bb, 2)}&times;${f(hb, 2)} = ${f(d.Ab, 3)} m&sup2;<br>Arah X: ${ny + 1} grid &times; ${nx}&times;${f(LBalokX, 2)} = ${f(LbX, 2)} m<br>Arah Y: ${nx + 1} grid &times; ${ny}&times;${f(LBalokY, 2)} = ${f(LbY, 2)} m<br>L total = ${f(LbTotal, 2)} m`,
+        `V = ${f(d.Ab, 3)}&times;${f(LbTotal, 2)} = ${f(d.Vb, 2)} m&sup3;`,
+        kali(d.Vb)
+      );
+      r += row('Kolom reguler', `${ncr} bh &times; ${f(c, 2)}&times;${f(c, 2)} m&sup2; &times; ${f(d.ht, 2)} m`, `V = ${f(d.Vcr, 2)} m&sup3;`, kali(d.Vcr));
+      if (nb > 0) r += row('Elemen pembatas', `${nb} bh &times; ${f(bd, 2)}&times;${f(bd, 2)} m&sup2; &times; ${f(d.ht, 2)} m`, `V = ${f(d.Vcb, 2)} m&sup3;`, kali(d.Vcb));
+      if (nw > 0) r += row(
+        'Dinding geser',
+        `A = ${f(tw, 2)}&times;${f(LwNet, 2)} = ${f(d.Aw, 3)} m&sup2;<br>H = ${nw} &times; (${f(d.ht, 2)}&minus;${f(hb, 2)}) = ${f(nw * d.hw, 2)} m`,
+        `V = ${f(d.Vw, 2)} m&sup3;`,
+        kali(d.Vw)
+      );
+      r += row(
+        'Pelat (luas bersih)',
+        `${rincianPelat}<br>Total luas pelat = ${f(Aplat, 2)} m&sup2; ; tebal = ${f(d.tPelat, 2)} m`,
+        `V = ${f(Aplat, 2)}&times;${f(d.tPelat, 2)} = ${f(d.Vs, 2)} m&sup3;`,
+        kali(d.Vs)
+      );
+
+      r += sec('Beban mati tambahan (superimposed)');
+      if (sdlMode === 'detail') {
+        r += row('Plesteran keramik', `Luas pelat = ${f(Aplat, 2)} m&sup2; &times; ${f(tPles / 100, 3)} m`, `V = ${f(d.vPles, 2)} m&sup3;`, `${f(gPles, 0)}&times;${f(d.vPles, 2)} = ${f(d.wPles, 2)}`);
+        r += row('Plafond', `${f(wPlaf, 2)} kN/m&sup2; &times; ${f(Aplat, 2)} m&sup2;`, '', f(d.wPlafTot, 2));
+        r += row('M &amp; E', `${f(wMe, 2)} kN/m&sup2; &times; ${f(Aplat, 2)} m&sup2;`, '', f(d.wMeTot, 2));
+        if (d.wWpTot > 0) r += row('Waterproofing atap', `${f(wWp, 2)} kN/m&sup2; &times; ${f(Aplat, 2)} m&sup2;`, '', f(d.wWpTot, 2));
+      } else {
+        r += row('SDL', `${f(d.isRoof ? sdlr : sdl, 2)} kN/m&sup2; &times; ${f(Aplat, 2)} m&sup2;`, '', f(d.wSdlArea, 2));
+      }
+      if (d.wDinding > 0) r += row('Dinding / partisi', `${f(wd, 2)} kN/m&sup2; &times; ${f(keliling, 2)} m &times; (${f(d.ht, 2)}&minus;${f(hb, 2)}) m`, '', f(d.wDinding, 2));
+      if (d.wPh > 0) r += row('Penthouse / beban terpusat', 'Beban terpusat di atap', '', f(d.wPh, 2));
+      r += tot('Berat sendiri + superimposed', f(d.W_dl_sdl, 2));
+
+      r += sec('Beban hidup yang bekerja pada struktur');
+      r += `<tr>
+        <td>Live Load</td>
+        <td colspan="2" style="text-align:right">
+          Beban hidup total pada area pelat seluas = ${f(Aplat, 2)} m&sup2;<br>
+          Maka berat akibat beban hidup (<i>w<sub>live</sub></i> = ${f(ll, 2)} kN/m&sup2;) =<br>
+          Beban hidup tereduksi pada struktur (${f(lf * 100, 0)}% Live Load) =
+        </td>
+        <td style="text-align:right">
+          &nbsp;<br>
+          <b>${f(d.wLL_tot, 2)} kN</b><br>
+          <b>${f(d.wLL_eff, 2)} kN</b>
+        </td>
+      </tr>`;
+      r += `<tr><td colspan="3" style="text-align:right"><b>Berat struktur ${title} =</b></td><td style="text-align:right"><b>${f(d.W, 2)} kN</b></td></tr>`;
+      return `<p><b>${title}</b></p><table border="1" cellpadding="5" cellspacing="0" width="100%"><tr><th>Elemen</th><th>Perhitungan</th><th>Volume</th><th>Berat (kN)</th></tr>${r}</table>`;
+    }
+
+    if (n === 1) a(renderFloorTable(fl[0], 'Lantai 1 (atap)'));
+    else {
+      a(renderFloorTable(fl[0], 'Lantai 1 (dasar)'));
+      if (n >= 3) a(renderFloorTable(fl[1], n === 3 ? 'Lantai 2 (tipikal)' : `Lantai 2&ndash;${n - 1} (tipikal)`));
+      a(renderFloorTable(fl[n - 1], `Lantai ${n} (atap)`));
+    }
+
+    const groups = [];
+    if (n === 1) groups.push({ label: 'Lantai 1 (Atap)', count: 1, d: fl[0] });
+    else if (n === 2) groups.push({ label: 'Lantai 1 (Dasar)', count: 1, d: fl[0] }, { label: 'Lantai 2 (Atap)', count: 1, d: fl[1] });
+    else groups.push({ label: 'Lantai 1 (Dasar)', count: 1, d: fl[0] }, { label: n === 3 ? 'Lantai 2 (Tipikal)' : `Lantai Tipikal (Lt. 2 &ndash; ${n - 1})`, count: n - 2, d: fl[1] }, { label: `Lantai Atap (Lantai ${n})`, count: 1, d: fl[n - 1] });
+    const sumRows = groups.map(g => `<tr><td><b>${g.label}</b></td><td class="ctr">${g.count}</td><td class="num">${f(g.d.W_dl_sdl)}</td><td class="num">${f(g.d.wLL_eff)}</td><td class="num">${f(g.d.W)}</td><td class="num"><b>${f(g.count * g.d.W)}</b></td></tr>`).join('');
+    a(`<p><b>Rekapitulasi Berat Seismik Efektif Total (W) :</b></p><div class="sc" style="margin-left:0"><table class="tb">
+      <thead><tr><th>Kategori Lantai</th><th>Jumlah Lantai</th><th>DL + SDL / Lantai (kN)</th><th>LL Efektif / Lantai (kN)</th><th>Berat per Lantai W<sub>i</sub> (kN)</th><th>Berat Total (kN)</th></tr></thead>
+      <tbody>${sumRows}<tr class="tot-row"><td class="ctr">TOTAL</td><td class="ctr">${n}</td><td colspan="3" class="ctr">TOTAL BERAT SEISMIK EFEKTIF STRUKTUR (W = &Sigma;W<sub>i</sub>)</td><td class="num"><span class="ans">${f(Wt)} kN</span></td></tr></tbody></table></div>`);
+
+    // ===== c) Geser dasar & distribusi =====
+    a(`<div class="step-alpha">c) Gaya Geser Dasar Seismik (V) &amp; Distribusi Gaya Lateral Ekivalen (F<sub>x</sub>)</div>`);
+    const specFunc = t => t < T0 ? SDS * (0.4 + 0.6 * t / T0) : (t <= Ts ? SDS : (t <= TL ? SD1 / t : SD1 * TL / (t * t)));
+    const dirResults = {};
+
+    [['X', ny + 1, Rx, Ox, Cx, CtX, xExpX, TsapX, sysXName], ['Y', nx + 1, Ry, Oy, Cy, CtY, xExpY, TsapY, sysYName]].forEach(([D, nPortal, R, Om, Cd, Ct, xExp, Tsap, sysName]) => {
+      a(`<div class="step-lbl">&bull; Arah ${D} &mdash; ${sysName} (R = ${f(R, 1)} ; &Omega;<sub>0</sub> = ${f(Om, 1)} ; C<sub>d</sub> = ${f(Cd, 1)} ; I<sub>e</sub> = ${f(Ie, 2)})</div>`);
+      const Ta = Ct * Math.pow(H, xExp);
+      const resCu = interpWithTriangle(SD1, SD1_COLS, CU_TAB, 'C<sub>u</sub>', 'S<sub>D1</sub>', 'Tabel 17 SNI 1726:2019');
+      const Cu = resCu.val, Tmax = Cu * Ta;
+      let Tp = Ta, tNote = `Dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`;
+      if (Tsap > 0) {
+        if (Tsap < Ta) { Tp = Ta; tNote = `T<sub>analisis</sub> (${f(Tsap, 3)} s) &lt; T<sub>a</sub> &rarr; dipakai <b>T = T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
+        else if (Tsap > Tmax) { Tp = Tmax; tNote = `T<sub>analisis</sub> (${f(Tsap, 3)} s) &gt; C<sub>u</sub>T<sub>a</sub> &rarr; dibatasi <b>T = C<sub>u</sub>T<sub>a</sub> = ${f(Tp, 3)} s</b>`; }
+        else { Tp = Tsap; tNote = `T<sub>a</sub> &le; T<sub>analisis</sub> &le; C<sub>u</sub>T<sub>a</sub> &rarr; dipakai <b>T = ${f(Tp, 3)} s</b>`; }
+      }
+      a(`<div class="eq-block"><div class="math-row">&bull; <b>Periode Pendekatan (T<sub>a</sub>)</b> = C<sub>t</sub> &times; h<sub>n</sub><sup>x</sup> = ${f(Ct, 4)} &times; (${f(H)})<sup>${f(xExp, 2)}</sup> = <span class="ans">${f(Ta, 3)} s</span></div></div>`);
+      a(resCu.html);
+
+      const rOverI = R / Ie, Cs_calc = SDS / rOverI;
+      const Cs_max = Tp <= TL ? SD1 / (Tp * rOverI) : SD1 * TL / (Tp * Tp * rOverI);
+      const Cs_min1 = Math.max(0.044 * SDS * Ie, 0.01), Cs_min2 = S1 >= 0.6 ? 0.5 * S1 / rOverI : 0;
+      const Cs_min = Math.max(Cs_min1, Cs_min2);
+      const Cs = Math.max(Math.min(Cs_calc, Cs_max), Cs_min), V = Cs * Wt;
+
+      a(`<div class="eq-block">
+        <div class="math-row">&bull; <b>T<sub>maks</sub></b> = C<sub>u</sub> &times; T<sub>a</sub> = ${f(Cu, 3)} &times; ${f(Ta, 3)} = ${f(Tmax, 3)} s &rArr; ${tNote}</div>
+        <div class="math-row">&bull; <b>C<sub>s</sub> Awal</b> = ${frac('S<sub>DS</sub>', frac('R', 'I<sub>e</sub>'))} = ${frac(f(SDS, 3), frac(f(R, 1), f(Ie, 2)))} = ${frac(f(SDS, 3), f(rOverI, 3))} = <b>${f(Cs_calc, 4)}</b></div>
+        <div class="math-row">&bull; <b>C<sub>s,maks</sub></b> = ${Tp <= TL ? frac('S<sub>D1</sub>', `T &times; (${frac('R', 'I<sub>e</sub>')})`) : frac('S<sub>D1</sub> &times; T<sub>L</sub>', `T<sup>2</sup> &times; (${frac('R', 'I<sub>e</sub>')})`)} = ${Tp <= TL ? frac(f(SD1, 3), `${f(Tp, 3)} &times; ${f(rOverI, 3)}`) : frac(`${f(SD1, 3)} &times; ${f(TL, 0)}`, `${f(Tp, 3)}<sup>2</sup> &times; ${f(rOverI, 3)}`)} = <b>${f(Cs_max, 4)}</b></div>
+        <div class="math-row">&bull; <b>C<sub>s,min</sub></b> = maks(0,044 &times; S<sub>DS</sub> &times; I<sub>e</sub> ; 0,01${S1 >= 0.6 ? ` ; ${frac('0,5 S<sub>1</sub>', 'R/I<sub>e</sub>')}` : ''}) = maks(0,044 &times; ${f(SDS, 3)} &times; ${f(Ie, 2)} ; 0,01${S1 >= 0.6 ? ` ; ${f(Cs_min2, 4)}` : ''}) = <b>${f(Cs_min, 4)}</b></div>
+        <div class="math-row">&rArr; Kontrol C<sub>s,min</sub> (${f(Cs_min, 4)}) &le; C<sub>s</sub> &le; C<sub>s,maks</sub> (${f(Cs_max, 4)}) &rArr; <b>C<sub>s</sub> dipakai</b> = <span class="ans">${f(Cs, 4)}</span></div>
+        <div class="math-row">&bull; <b>Gaya Geser Dasar (V<sub>${D}</sub>)</b> = C<sub>s</sub> &times; W = ${f(Cs, 4)} &times; ${f(Wt)} kN = <span class="ans">${f(V)} kN</span></div>
+      </div>`);
+
+      const resK = interpWithTriangle(Tp, [0.5, 2.5], [1.0, 2.0], 'k', 'T', 'Pasal 7.8.3 SNI 1726:2019');
+      const kk = resK.val;
+      a(resK.html);
+      const sumWhk = fl.reduce((s, x) => s + x.W * Math.pow(x.z, kk), 0);
+      let cumV = 0;
+      const rowsDir = [], FArr = new Array(n).fill(0);
+      for (let j = n - 1; j >= 0; j--) {
+        const x = fl[j], whk = x.W * Math.pow(x.z, kk), cvx = whk / sumWhk, fx = cvx * V;
+        FArr[j] = fx; cumV += fx;
+        rowsDir.push(`<tr><td class="ctr"><b>Lantai ${x.i}</b></td><td class="num">${f(x.z)}</td><td class="num">${f(x.W)}</td><td class="num">${f(whk, 2)}</td><td class="num">${f(cvx, 4)}</td><td class="num"><b>${f(fx)}</b></td><td class="num">${f(cumV)}</td><td class="num">${f(fx / nPortal)}</td></tr>`);
+      }
+      a(`<div class="sc"><table class="tb"><thead><tr><th>Lantai</th><th>h<sub>x</sub> (m)</th><th>w<sub>x</sub> (kN)</th><th>w<sub>x</sub> &middot; h<sub>x</sub><sup>${f(kk, 3)}</sup></th><th>C<sub>vx</sub></th><th>F<sub>x</sub> (kN)</th><th>V<sub>x</sub> (kN)</th><th>F<sub>x</sub> / Portal (${nPortal} portal) (kN)</th></tr></thead>
+        <tbody>${rowsDir.join('')}<tr class="tot-row"><td class="ctr">&Sigma;</td><td></td><td class="num">${f(Wt)}</td><td class="num">${f(sumWhk, 2)}</td><td class="num">1,0000</td><td class="num"><span class="ans">${f(V)}</span></td><td></td><td class="num">${f(V / nPortal)}</td></tr></tbody></table></div>`);
+      dirResults[D] = { Tp, Sa: specFunc(Tp), FArr, V, Cs };
+    });
+
+    a(`<div class="step-alpha">d) Grafik Spektrum Respons Desain &amp; Distribusi Gaya Lateral</div>
+    <div class="chart-row">${buildSpectrumSVG(SDS, SD1, T0, Ts, TL, dirResults.X.Tp, dirResults.Y.Tp, dirResults.X.Sa, dirResults.Y.Sa)}${buildLateralChartSVG(fl, dirResults.X.FArr, dirResults.Y.FArr)}</div>`);
+
+    document.getElementById('out').innerHTML = o.join('');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('out').textContent = 'Terjadi kesalahan dalam perhitungan: ' + err.message;
+  }
+}
+
+function cp() {
+  const range = document.createRange();
+  range.selectNodeContents(document.getElementById('out'));
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  try { document.execCommand('copy'); } catch (e) {}
+}
+
+updateBuildingProfile();
+run();
+</script>
+</body>
+</html>
